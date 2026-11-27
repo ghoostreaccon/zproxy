@@ -1,0 +1,36 @@
+PidFile=/run/zabbix/zabbix_proxy.pid
+SocketDir=/run/zabbix
+LogFile=/var/log/zabbix/zabbix_proxy.log
+
+### Proxy configuration
+ProxyMode=1
+Server=[SERVER_NAME]
+Hostname=[PROXY_NAME]
+
+### Network
+ListenIP=0.0.0.0
+ListenPort=10051
+StartTrappers=5
+
+### Logging
+LogFile=/var/log/zabbix/zabbix_proxy.log
+LogFileSize=10
+DebugLevel=3
+
+### Database
+DBName=/var/lib/zabbix/zabbix_proxy.db
+
+### Hybrid buffer
+ProxyBufferMode=hybrid
+ProxyMemoryBufferSize=128M
+ProxyMemoryBufferAge=600
+ProxyOfflineBuffer=72
+ProxyLocalBuffer=0
+
+### Cache
+CacheSize=64M
+HistoryCacheSize=32M
+HistoryIndexCacheSize=16M
+
+### Encryption
+TLSAccept=unencrypted
